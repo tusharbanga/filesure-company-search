@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+.env.*
+.vercel
+coverage
+*.tsbuildinfo
+
+# Keep raw session databases and message dumps local
+ai-chats/*.db
+ai-chats/*.json
+ai-chats/*.jsonl
