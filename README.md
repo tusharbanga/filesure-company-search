@@ -2,7 +2,7 @@
 
 A browser based registry search for Chartered Accountants, lawyers and business owners. Find records across 600 fictional Indian companies by current name, former name or registration number, even when spelling or spacing varies. The search engine also supports LLP identifiers. The supplied dataset contains CINs.
 
-**Live demo:** [Live Demo URL]  
+**Live demo:** [Live Demo](https://filesure-company-search-nine.vercel.app)  
 **AI chat exports:** [./ai-chats](./ai-chats/)
 
 ## Features
