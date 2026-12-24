@@ -23,6 +23,9 @@ jobs:
       - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v5
+        with:
+          # The Pages site is provisioned in repo settings; GITHUB_TOKEN cannot create it.
+          enablement: false
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
