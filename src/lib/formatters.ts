@@ -22,10 +22,29 @@ export function formatDate(isoDate: string): string {
   return INDIAN_DATE_FMT.format(new Date(Date.UTC(y, m - 1, d)));
 }
 
-export function getCompanyAgeYears(isoDate: string, referenceYear = new Date().getFullYear()): number {
-  const year = Number(isoDate.slice(0, 4));
-  if (!Number.isFinite(year)) return 0;
-  return Math.max(0, referenceYear - year);
+export function getCompanyAgeYears(isoDate: string, referenceDate = new Date()): number {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!match) return 0;
+
+  const [, yearText, monthText, dayText] = match;
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() + 1 !== month ||
+    date.getUTCDate() !== day
+  ) {
+    return 0;
+  }
+
+  const currentMonth = referenceDate.getMonth() + 1;
+  const anniversaryHasPassed =
+    currentMonth > month ||
+    (currentMonth === month && referenceDate.getDate() >= day);
+  const completedYears = referenceDate.getFullYear() - year - (anniversaryHasPassed ? 0 : 1);
+  return Math.max(0, completedYears);
 }
 
 /**

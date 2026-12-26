@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseCompaniesCsv } from './csv';
 import { createCompanySearchEngine, normalizeText } from './searchEngine';
-import { decodeCin, formatCapitalCompact, formatDate } from './formatters';
+import { decodeCin, formatCapitalCompact, formatDate, getCompanyAgeYears } from './formatters';
 import type { FilterState } from '../types/company';
 
 const csvPath = resolve(process.cwd(), 'public/data/companies.csv');
@@ -46,6 +46,13 @@ describe('Dataset integrity & formatters', () => {
     expect(formatCapitalCompact(14200000)).toBe('₹1.42 Cr');
     expect(formatCapitalCompact(600000)).toBe('₹6.00 L');
     expect(formatDate('2023-07-22')).toContain('2023');
+  });
+
+  it('calculates completed incorporation years, not calendar-year difference', () => {
+    const referenceDate = new Date(2026, 11, 25);
+    expect(getCompanyAgeYears('2020-12-26', referenceDate)).toBe(5);
+    expect(getCompanyAgeYears('2020-12-25', referenceDate)).toBe(6);
+    expect(getCompanyAgeYears('2027-01-01', referenceDate)).toBe(0);
   });
 });
 

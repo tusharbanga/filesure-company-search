@@ -177,7 +177,6 @@ export function App() {
                 {skippedRows} invalid or duplicate records were skipped. Check the source CSV.
               </p>
             )}
-            {skippedRows > 0 && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{skippedRows} invalid or duplicate records were skipped.</p>}
             {/* Filters */}
             <section
               aria-label="Filter and sort controls"
